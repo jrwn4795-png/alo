@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أبو القعقاع القيفي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body {
+    margin:0; padding:0;
+    font-family:'Cairo', sans-serif;
+    background: radial-gradient(circle at center, #0a0a0a, #111111);
+    color:#FFD700;
+    text-align:center;
+}
+h1 {
+    font-size:3em;
+    margin-top:50px;
+    text-shadow:0 0 15px #FFD700,0 0 30px #FFA500;
+}
+
+/* ===== أزرار 3D محسنة ===== */
+.btn {
+    display:inline-block;
+    margin:20px;
+    padding:15px 35px;
+    font-size:18px;
+    font-weight:bold;
+    color:black;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    text-transform:uppercase;
+    background: linear-gradient(145deg,#FFD700,#FFA500);
+    box-shadow: 0 6px #b8860b, 0 10px 20px rgba(255,215,0,0.3) inset;
+    transition: all 0.3s ease;
+}
+.btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px #ffdf00, 0 15px 25px rgba(255,215,0,0.4) inset;
+    text-shadow: 0 0 10px #FFD700;
+}
+.btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 4px #b8860b, 0 5px 10px rgba(255,215,0,0.2) inset;
+}
+
+/* ===== محتوى الصفحة ===== */
+.content {
+    display:none;
+    font-size:1.2em;
+    line-height:1.8em;
+    text-align:right;
+    direction:rtl;
+    margin-top:50px;
+    opacity:0;
+    transform:scale(0.9);
+    transition:all 0.8s ease;
+}
+.content.show {
+    display:block;
+    opacity:1;
+    transform:scale(1);
+}
+
+/* ===== Social Media Icons ===== */
+.social-icons img {
+    width:60px;
+    margin:10px;
+    cursor:pointer;
+    transition: all 0.3s;
+}
+.social-icons img:hover {
+    transform:scale(1.3) rotate(5deg);
+    filter: drop-shadow(0 0 15px #FFD700);
+}
+
+/* ===== زر الرجوع ===== */
+#backBtn {
+    display:none;
+    margin-top:30px;
+    padding:12px 35px;
+    font-size:16px;
+    border-radius:12px;
+    background:linear-gradient(145deg,#FFD700,#FFA500);
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+    transition: all 0.4s ease;
+}
+#backBtn:hover {
+    transform:scale(1.1);
+    box-shadow:0 0 20px #FFD700;
+}
+</style>
+</head>
+<body>
+
+<!-- الصفحة الرئيسية -->
+<div id="mainPage">
+<h1>أبو القعقاع القيفي</h1>
+<button class="btn" onclick="showButtons()">اضغط للتعريف</button>
+</div>
+
+<!-- أزرار المحتوى -->
+<div id="buttonsPage" style="display:none;">
+<button class="btn" onclick="showContent('name')">الاسم</button>
+<button class="btn" onclick="showContent('bio')">السيرة الذاتية</button>
+<button class="btn" onclick="showContent('social')">Social Media</button>
+</div>
+
+<!-- محتوى الصفحة -->
+<div class="content" id="contentArea"></div>
+
+<!-- زر الرجوع -->
+<button id="backBtn" onclick="goBack()">الرجوع</button>
+
+<script>
+const mainPage = document.getElementById('mainPage');
+const buttonsPage = document.getElementById('buttonsPage');
+const contentArea = document.getElementById('contentArea');
+const backBtn = document.getElementById('backBtn');
+
+let previousPage = null; // لتتبع الصفحة السابقة
+
+function showButtons(){
+    mainPage.style.display='none';
+    buttonsPage.style.display='block';
+    previousPage = 'main';
+}
+
+function showContent(type){
+    previousPage = 'buttons'; // عندما ندخل محتوى، الصفحة السابقة هي أزرار الخيارات
+    mainPage.style.display='none';
+    buttonsPage.style.display='none';
+    contentArea.classList.remove('show');
+
+    let content='';
+    if(type==='name') content='<p>جرعون علي عبدربه عباد الأحمدي</p>';
+    else if(type==='bio') content='<p>العمر:19 عام<br>البلد: اليمن/البيضاء/المتار<br>السكن: مأرب<br>درس إلى الصف السادس في قريته المتار ثم أكمل الثانوية في مأرب ثم انتقل إلى مركز الهدى بحريب ودرس في البرنامج العلمي سنتين</p>';
+    else if(type==='social') content=`<p>Social Media</p><div class="social-icons">
+    <a href="tel:+967776695374" target="_blank"><img src="https://img.icons8.com/color/96/000000/phone.png" alt="Phone"></a>
+    <a href="https://wa.me/967776695374" target="_blank"><img src="https://img.icons8.com/color/96/000000/whatsapp.png" alt="WhatsApp"></a>
+    <a href="https://www.facebook.com/profile.php?id=61558783602045" target="_blank"><img src="https://img.icons8.com/color/96/000000/facebook-new.png" alt="Facebook"></a>
+    <a href="https://www.tiktok.com/@aboalgagaa.alahmedi711?_t=ZS-90M3gd9fOke&_r=1" target="_blank"><img src="https://img.icons8.com/color/96/000000/tiktok--v1.png" alt="TikTok"></a>
+    <a href="https://x.com/aboalgagaa711?t=DMqlYx-eWHwK8zAPDRicdg&s=09" target="_blank"><img src="https://img.icons8.com/color/96/000000/twitter--v1.png" alt="Twitter"></a>
+    </div>`;
+
+    contentArea.innerHTML = content;
+    contentArea.style.display='block';
+    setTimeout(()=>{contentArea.classList.add('show'); backBtn.style.display='inline-block';},50);
+}
+
+function goBack(){
+    contentArea.classList.remove('show');
+    setTimeout(()=>{
+        contentArea.style.display='none';
+        backBtn.style.display='none';
+        if(previousPage==='buttons'){
+            buttonsPage.style.display='block';
+        } else {
+            mainPage.style.display='block';
+        }
+    },500);
+}
+</script>
+</body>
+  </html>
